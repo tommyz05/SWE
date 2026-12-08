@@ -1,20 +1,20 @@
+import java.time.LocalDateTime;
+
 public class Match
 {
     private Team team1;
     private Team team2;
     private Result result;
     private Gym gym;
-    private String date;
-    private String time;
+    private final LocalDateTime dateTime;
 
-    public Match(Team team1, Team team2, Result result, Gym gym, String date, String time)
+    public Match(Team team1, Team team2, Result result, Gym gym, LocalDateTime dateTime)
     {
         this.team1 = team1;
         this.team2 = team2;
         this.result = result;
         this.gym = gym;
-        this.date = date;
-        this.time = time;
+        this.dateTime = dateTime;
     }
 
     public Team getTeam1() {
@@ -29,11 +29,8 @@ public class Match
     public Gym getGym() {
         return gym;
     }
-    public String getDate() {
-        return date;
-    }
-    public String getTime() {
-        return time;
+    public LocalDateTime getDateTime() {
+        return dateTime;
     }
 
 }
