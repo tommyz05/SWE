@@ -26,4 +26,5 @@ public class Admin
         System.out.println("Tournament created: " + name + " with prize: " + prize);
         return true;
     }
+    
 }

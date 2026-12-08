@@ -12,5 +12,4 @@ public class Tournament
         this.prize = prize;
         this.teams = new HashSet<>();
     }
-
 }
