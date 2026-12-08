@@ -1,3 +1,9 @@
+import java.time.Duration;
+import java.time.LocalDateTime;
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.List;
+
 public class Admin
 {
     private String cf;
@@ -10,11 +16,39 @@ public class Admin
         this.name = name;
         this.surname = surname;
     }
-    public boolean createTournament(String name, int prize)
+
+    public Tournament createTournament(String name, int prize)
     {
         Tournament tournament = new Tournament(name, prize);
         System.out.println("Tournament created: " + name + " with prize: " + prize);
-        return true;
+        return tournament;
     }
 
+    public void assembleCalendar(Tournament t, List<Gym> gyms,LocalDateTime start, Duration slot)
+    {
+        if (gyms.isEmpty())
+            throw new IllegalArgumentException("At least one gym is needed");
+
+        Calendar calendar = new Calendar();
+        t.setCalendar(calendar);
+
+        List<Team> teams = new ArrayList<>(t.getTeams());
+        Collections.shuffle(teams);
+
+        LocalDateTime time = start;
+        int g = 0;
+        for (int i = 0; i + 1 < teams.size(); i += 2)
+        {
+            calendar.addMatch(new Match(teams.get(i), teams.get(i + 1), gyms.get(g), time));
+
+            g++;
+            if (g == gyms.size())                // all gyms used, move to the next time slot
+            {
+                g = 0;
+                time = time.plus(slot);
+            }
+        }
+
+        calendar.sort();                         // chronological order
+    }
 }

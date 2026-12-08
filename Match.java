@@ -8,11 +8,11 @@ public class Match
     private Gym gym;
     private final LocalDateTime dateTime;
 
-    public Match(Team team1, Team team2, Result result, Gym gym, LocalDateTime dateTime)
+    public Match(Team team1, Team team2, Gym gym, LocalDateTime dateTime)
     {
         this.team1 = team1;
         this.team2 = team2;
-        this.result = result;
+        this.result = null;
         this.gym = gym;
         this.dateTime = dateTime;
     }
@@ -22,6 +22,9 @@ public class Match
     }
     public Team getTeam2() {
         return team2;
+    }
+    public void setResult(Result result) {
+        this.result = result;
     }
     public Result getResult() {
         return result;

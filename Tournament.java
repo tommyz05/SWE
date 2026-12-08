@@ -18,4 +18,10 @@ public class Tournament
         this.calendar = c; }
     public Calendar getCalendar() {
         return calendar; }
+    
+    public HashSet<Team> getTeams() {
+        return teams; }
+
+    public void addTeam(Team t) {
+        teams.add(t); }
 }
