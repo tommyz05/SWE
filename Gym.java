@@ -1,4 +1,4 @@
-public class Gym 
+public class Gym
 {
     private String typeOfFloor;
     private String address;
