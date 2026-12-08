@@ -24,15 +24,15 @@ public class Admin
         return tournament;
     }
 
-    public void assembleCalendar(Tournament t, List<Gym> gyms,LocalDateTime start, Duration slot)
+    public void assembleCalendar(Tournament tournament, List<Gym> gyms,LocalDateTime start, Duration slot)
     {
         if (gyms.isEmpty())
             throw new IllegalArgumentException("At least one gym is needed");
 
         Calendar calendar = new Calendar();
-        t.setCalendar(calendar);
+        tournament.setCalendar(calendar);
 
-        List<Team> teams = new ArrayList<>(t.getTeams());
+        List<Team> teams = new ArrayList<>(tournament.getTeams());
         Collections.shuffle(teams);
 
         LocalDateTime time = start;
@@ -42,13 +42,13 @@ public class Admin
             calendar.addMatch(new Match(teams.get(i), teams.get(i + 1), gyms.get(g), time));
 
             g++;
-            if (g == gyms.size())                // all gyms used, move to the next time slot
+            if (g == gyms.size())
             {
                 g = 0;
                 time = time.plus(slot);
             }
         }
 
-        calendar.sort();                         // chronological order
+        calendar.sort();
     }
 }
