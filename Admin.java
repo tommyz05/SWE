@@ -20,4 +20,10 @@ public class Admin
     public void setSurname(String surname) {
         this.surname = surname;
     }
+    public boolean createTournament(String name, int prize)
+    {
+        Tournament tournament = new Tournament(name, prize);
+        System.out.println("Tournament created: " + name + " with prize: " + prize);
+        return true;
+    }
 }
