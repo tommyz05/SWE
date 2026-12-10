@@ -56,4 +56,30 @@ public class Admin
 
         calendar.sort();
     }
+    public boolean recordResult(Match m, int setsTeam1, int setsTeam2)
+    {
+        try
+        {
+            m.setResult(new Result(setsTeam1, setsTeam2));
+            return true;
+        }
+        catch (IllegalArgumentException e)
+        {
+            System.out.println(e.getMessage());
+            return false;
+        }
+    }
+
+    public boolean recordPerformance(Match m, Player p, int points, int aces, int blocks)
+    {
+        try
+        {
+            return m.addPerformance(new Performance(p, points, aces, blocks));
+        }
+        catch (IllegalArgumentException e)
+        {
+            System.out.println(e.getMessage());
+            return false;
+        }
+    }
 }
