@@ -1,6 +1,6 @@
 public class Captain extends Player
 {
-    public Captain(String cf, String name, String surname, int number, Role role)
+    public Captain(String cf, String name, String surname, int number, String role)
     {
         super(cf, name, surname, number, role);
     }
