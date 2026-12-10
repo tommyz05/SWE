@@ -1,4 +1,7 @@
+import java.util.ArrayList;
+import java.util.Comparator;
 import java.util.HashSet;
+import java.util.List;
 
 public class Tournament
 {
@@ -28,10 +31,19 @@ public class Tournament
         return teams.add(t);
     }
     
+        // field
+    private final Classific classific = new Classific();
+
     public String getName() { return name; }
     public int getPrize() { return prize; }
 
-    // open to new teams until the admin has put matches in the calendar
+    public Classific getClassific() { return classific; }
+
+    public void updateClassific()
+    {
+        classific.recalculate(teams, calendar.getMatches());
+    }
+
     public boolean isOpen()
     {
         return calendar.getMatches().isEmpty();
@@ -43,4 +55,5 @@ public class Tournament
         return name + " (prize: " + prize + ", teams: " + teams.size() + ")"
                 + (isOpen() ? "" : " [closed]");
     }
+    
 }
