@@ -22,6 +22,6 @@ public class Tournament
     public HashSet<Team> getTeams() {
         return teams; }
 
-    public void addTeam(Team t) {
-        teams.add(t); }
+    public boolean addTeam(Team t) {
+        return teams.add(t); }
 }

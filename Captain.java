@@ -5,5 +5,25 @@ public class Captain extends Player
         super(cf, name, surname, number, role);
     }
 
-    // next step: createTeam(...), addPlayer(...), registerToTournament(...)
+    public Team createTeam(String teamName)
+    {
+        if (hasTeam()) return null;          // a player belongs to just one team
+        return new Team(teamName, this);     // the Team constructor links captain and team
+    }
+
+    public boolean addPlayer(Player p)
+    {
+        if (!hasTeam()) return false;        // create the team first
+        if (getTeam().isRegistered()) return false;   // optional: roster locked after sign-up
+        return getTeam().addPlayer(p);
+    }
+
+    public boolean registerToTournament(Tournament t)
+    {
+        Team team = getTeam();
+        if (team == null || team.isRegistered()) return false;  // no team, or already in a tournament
+        if (!t.addTeam(team)) return false;                     // e.g. same team name already there
+        team.setTournament(t);
+        return true;
+    }
 }
