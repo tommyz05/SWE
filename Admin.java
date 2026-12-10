@@ -17,9 +17,14 @@ public class Admin
         this.surname = surname;
     }
 
-    public Tournament createTournament(String name, int prize)
+    public Tournament createTournament(TournamentCatalog catalog, String name, int prize)
     {
         Tournament tournament = new Tournament(name, prize);
+        if (!catalog.add(tournament))
+        {
+            System.out.println("A tournament named " + name + " already exists");
+            return null;
+        }
         System.out.println("Tournament created: " + name + " with prize: " + prize);
         return tournament;
     }
