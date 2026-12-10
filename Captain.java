@@ -1,8 +1,8 @@
 public class Captain extends Player
 {
-    public Captain(String cf, String name, String surname, int number, String role)
+    public Captain(String cf, String name, String surname, int number, String role, int totalPoints, int totalAces, int totalBlocks)
     {
-        super(cf, name, surname, number, role);
+        super(cf, name, surname, number, role, totalPoints, totalAces, totalBlocks);
     }
 
     public Team createTeam(String teamName)

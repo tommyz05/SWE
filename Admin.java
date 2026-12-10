@@ -28,16 +28,16 @@ public class Admin
         System.out.println("Tournament created: " + name + " with prize: " + prize);
         return tournament;
     }
-
-    public void assembleCalendar(Tournament tournament, List<Gym> gyms,LocalDateTime start, Duration slot)
+    
+    public void assembleCalendar(Tournament t, List<Gym> gyms, LocalDateTime start, Duration slot)
     {
         if (gyms.isEmpty())
             throw new IllegalArgumentException("At least one gym is needed");
 
         Calendar calendar = new Calendar();
-        tournament.setCalendar(calendar);
+        t.setCalendar(calendar);
 
-        List<Team> teams = new ArrayList<>(tournament.getTeams());
+        List<Team> teams = new ArrayList<>(t.getTeams());
         Collections.shuffle(teams);
 
         LocalDateTime time = start;
@@ -45,7 +45,6 @@ public class Admin
         for (int i = 0; i + 1 < teams.size(); i += 2)
         {
             calendar.addMatch(new Match(teams.get(i), teams.get(i + 1), gyms.get(g), time));
-
             g++;
             if (g == gyms.size())
             {
@@ -55,12 +54,15 @@ public class Admin
         }
 
         calendar.sort();
+        t.updateClassific();
     }
-    public boolean recordResult(Match m, int setsTeam1, int setsTeam2)
+
+    public boolean recordResult(Tournament t, Match m, int setsTeam1, int setsTeam2)
     {
         try
         {
             m.setResult(new Result(setsTeam1, setsTeam2));
+            t.updateClassific();
             return true;
         }
         catch (IllegalArgumentException e)
