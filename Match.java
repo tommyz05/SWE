@@ -58,7 +58,9 @@ public class Match
         if (!isPlayed()) return false;
         Team t = p.getPlayer().getTeam();
         if (t == null || !hasTeam(t)) return false;
-        performances.put(p.getPlayer(), p);     // replaces the old one if the admin corrects it
+                Performance old = performances.put(p.getPlayer(), p);   // replaces the old one if the admin corrects it
+        if (old != null) p.getPlayer().removeStats(old);        // undo the old numbers, so a correction is not counted twice
+        p.getPlayer().addStats(p);
         return true;
     }
 
