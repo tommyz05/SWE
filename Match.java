@@ -45,13 +45,6 @@ public class Match
 
     public boolean hasTeam(Team t) { return team1.equals(t) || team2.equals(t); }
 
-    // null if not played yet
-    public Team getWinner()
-    {
-        if (result == null) return null;
-        return result.team1Won() ? team1 : team2;
-    }
-
     // only the two teams' players can have a performance, and only once the match is played
     public boolean addPerformance(Performance p)
     {

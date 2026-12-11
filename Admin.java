@@ -29,7 +29,9 @@ public class Admin
         return tournament;
     }
     
-    public void assembleCalendar(Tournament t, List<Gym> gyms, LocalDateTime start, Duration slot)
+        // round-robin ("all'italiana"): every team plays every other team once
+    // (twice, home and away, if returnLeg is true). Uses the "circle method".
+    public void assembleCalendar(Tournament t, List<Gym> gyms, LocalDateTime start,Duration slot, boolean returnLeg)
     {
         if (gyms.isEmpty())
             throw new IllegalArgumentException("At least one gym is needed");
@@ -38,19 +40,39 @@ public class Admin
         t.setCalendar(calendar);
 
         List<Team> teams = new ArrayList<>(t.getTeams());
-        Collections.shuffle(teams);
+        Collections.shuffle(teams);                  // random order, so the pairings change each time
+        if (teams.size() % 2 == 1) teams.add(null);  // odd number of teams: someone rests each round
 
-        LocalDateTime time = start;
-        int g = 0;
-        for (int i = 0; i + 1 < teams.size(); i += 2)
+        int n = teams.size();
+        int rounds = n - 1;
+        int totalRounds = returnLeg ? rounds * 2 : rounds;
+
+        for (int round = 0; round < totalRounds; round++)
         {
-            calendar.addMatch(new Match(teams.get(i), teams.get(i + 1), gyms.get(g), time));
-            g++;
-            if (g == gyms.size())
+            boolean secondLeg = round >= rounds;
+            LocalDateTime time = start.plusDays(round);   // one round per day
+            int g = 0;
+
+            for (int i = 0; i < n / 2; i++)
             {
-                g = 0;
-                time = time.plus(slot);
+                Team home = teams.get(i);
+                Team away = teams.get(n - 1 - i);
+                if (home == null || away == null) continue;   // the resting team
+
+                // alternate home and away, and swap them in the return leg
+                boolean swap = ((round + i) % 2 == 1) ^ secondLeg;
+                if (swap) { Team tmp = home; home = away; away = tmp; }
+
+                calendar.addMatch(new Match(home, away, gyms.get(g), time));
+                g++;
+                if (g == gyms.size())
+                {
+                    g = 0;
+                    time = time.plus(slot);
+                }
             }
+            // circle method: the first team stays, the others rotate by one position
+            teams.add(1, teams.remove(n - 1));
         }
 
         calendar.sort();
