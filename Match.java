@@ -44,18 +44,16 @@ public class Match
     
     public boolean isPlayed() { return result != null; }
 
-    public boolean hasTeam(Team t) { return team1.equals(t) || team2.equals(t); }
-
     // only the two teams' players can have a performance, and only once the match is played
-    public boolean addPerformance(Performance p)
+        public boolean addPerformance(Performance p)
     {
         if (!isPlayed()) return false;
-        Team t = p.getPlayer().getTeam();
-        if (t == null || !hasTeam(t)) return false;
-        if (performances.containsKey(p.getPlayer())) return false;   // already recorded for this match
-
-        performances.put(p.getPlayer(), p);
-        p.getPlayer().addStats(p);
+        Player player = p.getPlayer();
+        boolean plays = team1.getPlayers().contains(player) || team2.getPlayers().contains(player);
+        if (!plays) return false;                                  // the player is not in this match
+        if (performances.containsKey(player)) return false;        // already recorded for this match
+        performances.put(player, p);
+        player.addStats(p);
         return true;
     }
 
