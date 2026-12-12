@@ -54,6 +54,26 @@ public class Player {
     // package-private: only Team/Captain (same package) should call this,
     // so the link player <-> team stays consistent
     void setTeam(Team team) { this.team = team; }
+    
+    public String viewCalendar()
+    {
+        if (team == null || !team.isRegistered()) return "Your team is not registered to a tournament";
+        return viewCalendarOf(team.getTournament());
+    }
+
+    public String viewCalendarOf(Tournament t)
+    {
+        StringBuilder sb = new StringBuilder();
+        for (Match m : t.getCalendar().getMatches())
+        {
+            sb.append(m.getDateTime()).append("  ").append(m.getTeam1()).append(" vs ").append(m.getTeam2())
+            .append(" at ").append(m.getGym().getAddress());
+            if (m.isPlayed()) sb.append("  ->  ").append(m.getResult());
+            sb.append("\n");
+        }
+        return sb.toString();
+    }
+
 
     @Override
     public boolean equals(Object o)
