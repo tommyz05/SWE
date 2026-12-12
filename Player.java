@@ -36,13 +36,6 @@ public class Player {
         totalAces += p.getAces();
         totalBlocks += p.getBlocks();
     }
-        // package-private: used by Match when a performance is corrected
-    void removeStats(Performance p)
-    {
-        totalPoints -= p.getPoints();
-        totalAces -= p.getAces();
-        totalBlocks -= p.getBlocks();
-    }
 
     public String getCf() { return cf; }
     public String getName() { return name; }
