@@ -11,6 +11,8 @@ public class Match
     private Result result;
     private Gym gym;
     private final LocalDateTime dateTime;
+    private final Map<Player, Performance> performances = new HashMap<>();
+
 
     public Match(Team team1, Team team2, Gym gym, LocalDateTime dateTime)
     {
@@ -39,8 +41,7 @@ public class Match
     public LocalDateTime getDateTime() {
         return dateTime;
     }
-    private final Map<Player, Performance> performances = new HashMap<>();
-
+    
     public boolean isPlayed() { return result != null; }
 
     public boolean hasTeam(Team t) { return team1.equals(t) || team2.equals(t); }
@@ -51,8 +52,9 @@ public class Match
         if (!isPlayed()) return false;
         Team t = p.getPlayer().getTeam();
         if (t == null || !hasTeam(t)) return false;
-                Performance old = performances.put(p.getPlayer(), p);   // replaces the old one if the admin corrects it
-        if (old != null) p.getPlayer().removeStats(old);        // undo the old numbers, so a correction is not counted twice
+        if (performances.containsKey(p.getPlayer())) return false;   // already recorded for this match
+
+        performances.put(p.getPlayer(), p);
         p.getPlayer().addStats(p);
         return true;
     }
