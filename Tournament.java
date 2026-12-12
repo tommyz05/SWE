@@ -6,6 +6,7 @@ public class Tournament
     private int prize;
     private HashSet<Team> teams;
     private Calendar calendar;
+    private final Classific classific;
 
     public Tournament(String name, int prize)
     {
@@ -13,6 +14,7 @@ public class Tournament
         this.prize = prize;
         this.teams = new HashSet<>();
         this.calendar = new Calendar();
+        this.classific = new Classific();
     }
     public void setCalendar(Calendar c) {
         this.calendar = c; }
@@ -27,10 +29,6 @@ public class Tournament
         if (!isOpen()) return false;       // calendar already assembled
         return teams.add(t);
     }
-    
-        // field
-    private final Classific classific = new Classific();
-
     public String getName() { return name; }
     public int getPrize() { return prize; }
 
