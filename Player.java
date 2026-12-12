@@ -74,6 +74,19 @@ public class Player {
         return sb.toString();
     }
 
+    public String viewStatsOf(Team t)
+    {
+        if (t == null) return "";
+        StringBuilder sb = new StringBuilder();
+        for (Player p : t.getPlayers())
+            sb.append("#").append(p.getNumber()).append(" ").append(p)
+            .append(" (").append(p.getRole()).append("): ")
+            .append(p.getTotalPoints()).append(" pts, ")
+            .append(p.getTotalAces()).append(" aces, ")
+            .append(p.getTotalBlocks()).append(" blocks\n");
+        return sb.toString();
+    }
+
 
     @Override
     public boolean equals(Object o)
@@ -96,13 +109,6 @@ public class Player {
         return team.getTournament().getClassific();
     }
 
-    // stats of the players in his own team (each Player has getTotalPoints/Aces/Blocks)
-    public List<Player> getTeamPlayers()
-    {
-        if (team == null) return new ArrayList<>();
-        return team.getPlayers();
-    }
-
     // stats of the players of every team in his tournament
     public List<Player> getTournamentPlayers()
     {
@@ -121,15 +127,4 @@ public class Player {
         return c == null ? "Your team is not registered to a tournament" : c.toString();
     }
 
-    public String viewTeamStats()
-    {
-        StringBuilder sb = new StringBuilder();
-        for (Player p : getTeamPlayers())
-            sb.append(p).append(" (n. ").append(p.getNumber()).append(", ")
-            .append(p.getRole()).append("): ")
-            .append(p.getTotalPoints()).append(" pts, ")
-            .append(p.getTotalAces()).append(" aces, ")
-            .append(p.getTotalBlocks()).append(" blocks\n");
-        return sb.toString();
-    }
 }
