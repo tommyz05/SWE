@@ -29,6 +29,11 @@ public class Player {
     public int getTotalAces() { return totalAces; }
     public int getTotalBlocks() { return totalBlocks; }
 
+    public String viewMyStats()
+    {
+        return this + ": " + totalPoints + " pts, " + totalAces + " aces, " + totalBlocks + " blocks";
+    }
+
     // package-private: only Match changes them
     void addStats(Performance p)
     {
@@ -97,15 +102,14 @@ public class Player {
     }
 
     public String viewTeamStats()
-{
-    StringBuilder sb = new StringBuilder();
-    for (Player p : getTeamPlayers())
-        sb.append(p).append(" (n. ").append(p.getNumber()).append(", ")
-        .append(p.getRole()).append("): ")
-        .append(p.getTotalPoints()).append(" pts, ")
-        .append(p.getTotalAces()).append(" aces, ")
-        .append(p.getTotalBlocks()).append(" blocks\n");
-    return sb.toString();
-}
-
+    {
+        StringBuilder sb = new StringBuilder();
+        for (Player p : getTeamPlayers())
+            sb.append(p).append(" (n. ").append(p.getNumber()).append(", ")
+            .append(p.getRole()).append("): ")
+            .append(p.getTotalPoints()).append(" pts, ")
+            .append(p.getTotalAces()).append(" aces, ")
+            .append(p.getTotalBlocks()).append(" blocks\n");
+        return sb.toString();
+    }
 }
