@@ -16,6 +16,7 @@ public class Team
         this.captain = captain;
         players.add(captain);                // the captain is also a player of the team
         captain.setTeam(this);
+        tournament = null;                // not registered yet
     }
 
     public String getName() { return name; }
