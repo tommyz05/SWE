@@ -20,16 +20,10 @@ public class Admin
     public String getName() { return name; }
     public String getSurname() { return surname; }
 
-    public Tournament createTournament(TournamentCatalog catalog, String name, int prize)
+    public Tournament createTournament(String name, int prize)
     {
-        Tournament tournament = new Tournament(name, prize);
-        if (!catalog.add(tournament))
-        {
-            System.out.println("A tournament named " + name + " already exists");
-            return null;
-        }
         System.out.println("Tournament created: " + name + " with prize: " + prize);
-        return tournament;
+        return new Tournament(name, prize);
     }
     
         // round-robin ("all'italiana"): every team plays every other team once
