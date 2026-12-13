@@ -6,6 +6,7 @@ import java.util.Map;
 
 public class Match
 {
+    private int id;
     private Team team1;
     private Team team2;
     private Result result;
@@ -22,7 +23,12 @@ public class Match
         this.gym = gym;
         this.dateTime = dateTime;
     }
-
+    public int getId() {
+        return id;
+    }
+    void setId(int id) {
+        this.id = id;
+    }
     public Team getTeam1() {
         return team1;
     }

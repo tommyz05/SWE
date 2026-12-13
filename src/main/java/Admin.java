@@ -16,6 +16,9 @@ public class Admin
         this.name = name;
         this.surname = surname;
     }
+    public String getCf() { return cf; }
+    public String getName() { return name; }
+    public String getSurname() { return surname; }
 
     public Tournament createTournament(TournamentCatalog catalog, String name, int prize)
     {
