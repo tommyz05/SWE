@@ -2,16 +2,12 @@ import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
-import java.sql.Statement;
 import java.util.ArrayList;
 import java.util.List;
 
 /** Reads and writes the table team. */
 public class TeamDao
 {
-    // a row of the table: the team is built by the service, together with its players
-    public record TeamRow(String name, String tournamentName) { }
-
     public boolean exists(Connection c, String name) throws SQLException
     {
         try (PreparedStatement ps = c.prepareStatement("SELECT 1 FROM team WHERE name = ?"))
@@ -46,15 +42,19 @@ public class TeamDao
         }
     }
 
-    public List<TeamRow> findAll(Connection c) throws SQLException
+    // the names of the teams registered to a tournament; the service builds the teams with their players
+    public List<String> findNamesByTournament(Connection c, String tournamentName) throws SQLException
     {
-        List<TeamRow> rows = new ArrayList<>();
-        try (Statement st = c.createStatement();
-            ResultSet rs = st.executeQuery("SELECT name, tournament_name FROM team ORDER BY name"))
+        List<String> names = new ArrayList<>();
+        try (PreparedStatement ps = c.prepareStatement("SELECT name FROM team WHERE tournament_name = ? ORDER BY name"))
         {
-            while (rs.next())
-                rows.add(new TeamRow(rs.getString("name"), rs.getString("tournament_name")));
+            ps.setString(1, tournamentName);
+            try (ResultSet rs = ps.executeQuery())
+            {
+                while (rs.next())
+                    names.add(rs.getString(1));
+            }
         }
-        return rows;
+        return names;
     }
 }
