@@ -118,11 +118,11 @@ public class VolleyballService
     }
 
     public void assembleCalendar(Admin admin, Tournament t, List<Gym> gyms,
-                                 LocalDateTime start, Duration slot, boolean returnLeg)
+                                LocalDateTime start, Duration slot, boolean returnLeg)
     {
         inTransaction(c ->
         {
-            admin.assembleRoundRobinCalendar(t, gyms, start, slot, returnLeg);
+            admin.assembleCalendar(t, gyms, start, slot, returnLeg);
             matchDao.deleteByTournament(c, t.getName());          // in case it was assembled before
             for (Gym g : gyms)
                 gymDao.insert(c, g);
