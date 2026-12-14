@@ -8,6 +8,8 @@ public class Team
     private final Captain captain;
     private final List<Player> players = new ArrayList<>();
     private Tournament tournament;           // null until registered (only one allowed)
+    public static final int MIN_PLAYERS = 6;    // to register to a tournament
+    public static final int MAX_PLAYERS = 14;
 
     // package-private: teams are created through Captain.createTeam
     Team(String name, Captain captain)
@@ -35,12 +37,15 @@ public class Team
     public boolean addPlayer(Player p)
     {
         if (p == null || p.hasTeam()) return false;      // a player belongs to just one team
+        if (players.size() >= MAX_PLAYERS) return false; // roster full
         if (isNumberTaken(p.getNumber())) return false;  // shirt numbers are unique in a team
 
         players.add(p);
         p.setTeam(this);
         return true;
     }
+
+    public boolean hasEnoughPlayers() { return players.size() >= MIN_PLAYERS; }
 
     public boolean isNumberTaken(int number)
     {

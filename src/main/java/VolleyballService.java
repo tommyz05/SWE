@@ -194,6 +194,19 @@ public class VolleyballService
         });
     }
 
+        // the captain chooses the tournament in position "choice" of the list he was shown (1 is the first)
+    public boolean chooseAndRegister(Captain captain, int choice)
+    {
+        return inTransaction(c ->
+        {
+            List<Tournament> options = captain.openTournaments(tournamentsNamed(c, tournamentDao.findAllNames(c)));
+            if (choice < 1 || choice > options.size()) return false;
+
+            if (!captain.registerToTournament(options.get(choice - 1))) return false;
+            teamDao.updateTournament(c, captain.getTeam());
+            return true;
+        });
+    }
     public boolean registerToTournament(Captain captain, Tournament t)
     {
         return inTransaction(c ->

@@ -7,6 +7,7 @@ public class Tournament
     private HashSet<Team> teams;
     private Calendar calendar;
     private final Classific classific;
+    public static final int MAX_TEAMS = 10;
 
     public Tournament(String name, int prize)
     {
@@ -27,6 +28,7 @@ public class Tournament
     public boolean addTeam(Team t)
     {
         if (!isOpen()) return false;       // calendar already assembled
+        if (isFull()) return false;        // maximum number of teams reached
         return teams.add(t);
     }
     public String getName() { return name; }
@@ -38,6 +40,8 @@ public class Tournament
     {
         classific.recalculate(teams, calendar.getMatches());
     }
+
+    public boolean isFull() { return teams.size() >= MAX_TEAMS; }
 
     public boolean isOpen()
     {

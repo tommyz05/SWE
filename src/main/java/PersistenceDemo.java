@@ -13,9 +13,9 @@ public class PersistenceDemo
     public static void main(String[] args)
     {
         VolleyballService service = new VolleyballService();   // loads whatever is saved
-        System.out.println("Tournaments found in the database: " + service.getCatalog().getAll());
+        System.out.println("Tournaments found in the database: " + service.getAllTournaments());
 
-        Tournament winterCup = service.getCatalog().findByName("Winter Cup");
+        Tournament winterCup = service.findTournament("Winter Cup");
         if (winterCup == null)
         {
             System.out.println("The database is empty: creating and saving everything.");
